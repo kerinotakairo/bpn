@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Cak IMiN</title>
+</head>
+<body id="home">
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <a href="#home" class="logo">IMiN</a>
+    <div class="menu">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h2>Punya <span class="accent">M. Juniorta I.R.</h2></span>
+    <p class="subtitle">Yaudah yang pasti ada isinya, kurang lebih gini</p>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section section-center">
+    <h3 class="section-title">About Me</h3>
+    <p class="section-text">
+      Kurang lebih kalian udah tau saya orangnya seperti apa. Bagi yang belum tau selamat mencari tau. tapi untuk mencari tau kita juga harus tau mulai dari mana. memotong tahu, menguyahi tahu atau bahkan langsung digoreng dadakan yang lewat depan jalan. kalau kalian bingung, tenang karena bingung adalah proses untuk mendapat tahu
+    </p>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section">
+    <h3 class="section-title">Projects <span style="font-size:8px">(Mbuh tenan po ra)</span></h3>
+  </section>
+
+  <div class="carousel-wrapper">
+    <div class="carousel-track" id="carouselTrack">
+
+      <div class="card">
+        <h4 class="card-title">Chibicon 6</h4>
+        <img src="cbc.jpg" class="gambar"/>
+        <p class="card-desc">Beberapa foto terbaik dari event Chibicon 6.</p>
+        <a href="https://drive.google.com/drive/folders/1-OGjXhv5MjySBmYUGg63Y7A6wHu_3RlG?usp=drive_link" class="link">View More →</a>
+      </div>
+
+      <div class="card">
+        <h4 class="card-title">Ular Tangga AR</h4>
+        <img src="ar.jpeg" class="gambar"/>
+        <p class="card-desc">Game ular tangga berbasis Augmented Reality.</p>
+        <a href="https://nurus.vercel.app/downloads/utm-ar.apk" class="link">Download →</a>
+      </div>
+
+      <div class="card">
+        <h4 class="card-title">Web Tracker</h4>
+        <img src="tc.png" class="gambar"/>
+        <p class="card-desc">Aplikasi tracker berbasis web.</p>
+        <a href="https://ktfx.vercel.app/tracker" class="link">View More →</a>
+      </div>
+
+      <div class="card">
+        <h4 class="card-title">Les Matematika</h4>
+        <img src="psb.png" class="gambar"/>
+        <p class="card-desc">Platform belajar matematika interaktif.</p>
+        <a href="https://nurus.vercel.app" class="link">View More →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <h3 class="section-title">Contact</h3>
+    <a href="https://instagram.com/kerinotakairo" class="link">Instagram</a>
+    <p class="section-text">Email | m.juniorta76@gmail.com</p>
+  </section>
+
+  <footer class="footer">
+    © 2025 IMiN. All rights reserved.
+  </footer>
+
+  <script>
+    const track = document.getElementById("carouselTrack");
+    let isPaused = false;
+    let scrollAmount = 0;
+    const speed = 0.5;
+
+    track.innerHTML += track.innerHTML;
+
+    function animate() {
+      if (!isPaused) {
+        scrollAmount += speed;
+        if (scrollAmount >= track.scrollWidth / 2) scrollAmount = 0;
+        track.style.transform = `translateX(-${scrollAmount}px)`;
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    track.querySelectorAll(".card").forEach(card => {
+      card.addEventListener("mouseenter", () => {
+        if (isPaused) return;
+        isPaused = true;
+        track.parentElement.classList.add("is-paused");
+        card.classList.add("active");
+        scrollToCenter(card);
+      });
+
+      card.addEventListener("click", () => {
+        if (!isPaused) return;
+        track.querySelectorAll(".card.active").forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
+        scrollToCenter(card);
+      });
+    });
+
+    function scrollToCenter(card) {
+      const wrapper = track.parentElement;
+      const wrapperRect = wrapper.getBoundingClientRect();
+      const cardRect = card.getBoundingClientRect();
+
+      const cardCenter = cardRect.left - wrapperRect.left + cardRect.width / 2;
+      const wrapperCenter = wrapperRect.width / 2;
+      const target = scrollAmount + (cardCenter - wrapperCenter);
+
+      const start = scrollAmount;
+      const diff = target - start;
+      const duration = 400;
+      let startTime = null;
+
+      function smoothScroll(ts) {
+        if (!startTime) startTime = ts;
+        const elapsed = ts - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const ease = progress < 0.5 ? 2 * progress * progress : -1 + (4 - 2 * progress) * progress;
+        scrollAmount = start + diff * ease;
+        track.style.transform = `translateX(-${scrollAmount}px)`;
+        if (elapsed < duration) requestAnimationFrame(smoothScroll);
+      }
+      requestAnimationFrame(smoothScroll);
+    }
+
+    track.parentElement.addEventListener("mouseleave", () => {
+      isPaused = false;
+      track.parentElement.classList.remove("is-paused");
+      track.querySelectorAll(".card.active").forEach(c => c.classList.remove("active"));
+    });
+  </script>
+
+  <script>
+    let lastScrollTop = 0;
+    const navbar = document.querySelector('.navbar');
+    window.addEventListener('scroll', function () {
+      let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      navbar.style.top = scrollTop > lastScrollTop ? "-80px" : "0";
+      lastScrollTop = scrollTop;
+    });
+
+    const hamburger = document.getElementById("hamburger");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    hamburger.addEventListener("click", () => {
+      hamburger.classList.toggle("active");
+      mobileMenu.classList.toggle("active");
+    });
+
+    document.querySelectorAll(".mobile-menu a").forEach(link => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.remove("active");
+        hamburger.classList.remove("active");
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!mobileMenu.contains(e.target) && !hamburger.contains(e.target)) {
+        mobileMenu.classList.remove("active");
+        hamburger.classList.remove("active");
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      if (mobileMenu.classList.contains("active")) {
+        mobileMenu.classList.remove("active");
+        hamburger.classList.remove("active");
+      }
+    });
+  </script>
+
+</body>
+</html>

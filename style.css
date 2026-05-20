@@ -1,0 +1,229 @@
+/* ===== RESET & BASE ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #030712;
+  color: #e5e7eb;
+  font-family: sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 5000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px;
+  background: rgba(3, 0, 5, 0.85);
+  backdrop-filter: blur(7px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+  transition: top 0.35s ease;
+}
+
+.navbar .logo {
+  font-size: 22px;
+  font-weight: 600;
+  color: white;
+  text-decoration: none;
+}
+
+.navbar .menu a {
+  margin-left: 26px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  color: white;
+  transition: 0.25s;
+}
+
+.navbar .menu a:hover {
+  color: #007aff;
+  letter-spacing: 0.5px;
+}
+
+/* ===== HAMBURGER ===== */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 6000;
+}
+
+.hamburger span {
+  width: 28px;
+  height: 3px;
+  background: white;
+  transition: transform 0.35s ease, opacity 0.25s ease;
+  transform-origin: center;
+}
+
+.hamburger.active span:nth-child(1) { transform: rotate(45deg) translateY(11px); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: rotate(-45deg) translateY(-11px); }
+.hamburger.active span { background: white !important; }
+
+/* ===== MOBILE MENU ===== */
+.mobile-menu {
+  position: fixed;
+  top: 70px;
+  right: -100%;
+  width: 70%;
+  height: 100vh;
+  background: #111827;
+  padding-top: 100px;
+  padding-left: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  transition: 0.35s ease;
+  z-index: 4000;
+}
+
+.mobile-menu a {
+  color: white;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+.mobile-menu.active { right: 0; }
+
+/* ===== HERO ===== */
+.hero {
+  max-width: 1152px;
+  margin: 80px auto 0;
+  padding: 0 16px;
+  text-align: center;
+}
+
+.hero h2 {
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+
+.accent { color: #818cf8; }
+
+.subtitle {
+  margin-top: 16px;
+  font-size: 1.125rem;
+  opacity: 0.8;
+}
+
+/* ===== SECTIONS ===== */
+.section {
+  max-width: 896px;
+  margin: 80px auto 0;
+  padding: 0 16px;
+}
+
+.section-center {
+  text-align: center;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.section-text {
+  opacity: 0.8;
+  line-height: 1.75;
+  margin-bottom: 16px;
+}
+
+/* ===== CAROUSEL ===== */
+.carousel-wrapper {
+  overflow: hidden;
+  width: 100vw;
+  margin-top: 24px;
+  padding: 20px 0;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 40px;
+  width: max-content;
+  will-change: transform;
+  padding: 0 40px;
+}
+
+.carousel-track .card {
+  width: 300px;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+
+.carousel-track .card:hover,
+.carousel-track .card.active {
+  border-color: #818cf8;
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 8px 32px rgba(129, 140, 248, 0.25);
+}
+
+/* ===== CARD ===== */
+.carousel-wrapper.is-paused .card {
+  pointer-events: auto;
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  background: #111827;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #1f2937;
+  transition: border-color 0.25s;
+}
+
+.card-title {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.card-desc {
+  opacity: 0.7;
+  margin-bottom: 16px;
+}
+
+.gambar {
+  border-radius: 10px;
+  width: 100%;
+}
+
+/* ===== LINK ===== */
+.link { color: #818cf8; }
+
+/* ===== FOOTER ===== */
+.footer {
+  margin-top: 80px;
+  padding: 24px 0;
+  text-align: center;
+  opacity: 0.5;
+  font-size: 0.875rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .menu { display: none !important; }
+  .hamburger { display: flex !important; }
+  .center {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+}
